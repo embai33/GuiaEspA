@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Guía de práctica farmacéutica en espondiloartropatías</title>
+<meta name="description" content="Versión interactiva de la Guía de práctica farmacéutica en espondiloartropatías (SEFH).">
+<meta name="theme-color" content="#0e7d8c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guía EspA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --marca:#0e7d8c;        /* turquesa marca (guía) - header, títulos fuertes */
+  --marca-2:#1595a8;      /* acento - enlaces, bordes activos, botones */
+  --marca-3:#35c4d6;      /* cian brillante (figuras) - detalles */
+  --marca-soft:#e2f4f7;   /* caja azul claro (figuras) - resaltados */
+  --marca-soft-2:#f0f9fb;
+  --gris-fondo:#f4f6f9;
+  --gris-borde:#dce1e8;
+  --blanco:#ffffff;
+  --texto:#24333d;
+  --texto-sec:#5d6d7e;
+  --verde:#27ae60;
+  --rojo:#c0392b;
+  --naranja:#e67e22;
+  --amarillo-suave:#fff6d6;
+  --radius:10px;
+  --sidebar-w:290px;
+  --header-h:60px;
+  --shadow:0 1px 4px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 30px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55;color:var(--texto);background:var(--gris-fondo);
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--marca-2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- Header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;
+  background:var(--marca);color:#fff;display:flex;align-items:center;gap:.6rem;
+  padding:0 1rem;box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.hamburger{background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;
+  padding:.2rem .4rem;border-radius:6px;line-height:1;display:none}
+.hamburger:hover{background:rgba(255,255,255,.15)}
+.brand{display:flex;flex-direction:column;min-width:0;cursor:pointer}
+.brand h1{font-size:1.02rem;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.brand span{font-size:.72rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:.4rem}
+.icon-btn{background:rgba(255,255,255,.14);border:none;color:#fff;width:38px;height:38px;
+  border-radius:8px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.icon-btn:hover{background:rgba(255,255,255,.28)}
+
+/* ---------- Search bar (header expandable) ---------- */
+.search-wrap{position:relative;flex:1;max-width:420px;margin-left:.4rem}
+.search-wrap input{
+  width:100%;padding:.5rem .8rem .5rem 2.1rem;border:none;border-radius:20px;
+  font-size:.9rem;background:rgba(255,255,255,.95);color:var(--texto)}
+.search-wrap input:focus{outline:none;box-shadow:0 0 0 3px rgba(53,196,214,.5)}
+.search-wrap::before{content:"🔍";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.6}
+.search-results{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;color:var(--texto);
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);max-height:70vh;overflow-y:auto;
+  display:none;z-index:200}
+.search-results.open{display:block}
+.sr-head{padding:.5rem .9rem;font-size:.75rem;color:var(--texto-sec);border-bottom:1px solid var(--gris-borde);
+  text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:#fff}
+.sr-item{padding:.6rem .9rem;border-bottom:1px solid var(--gris-borde);cursor:pointer}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover{background:var(--marca-soft-2)}
+.sr-item .sr-sec{font-size:.72rem;color:var(--marca-2);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.sr-item .sr-snip{font-size:.85rem;color:var(--texto);margin-top:.15rem}
+.sr-item mark{background:var(--amarillo-suave);padding:0 .1em;border-radius:3px}
+.sr-empty{padding:1rem;text-align:center;color:var(--texto-sec);font-size:.9rem}
+
+/* ---------- Layout ---------- */
+.layout{display:flex;padding-top:var(--header-h);min-height:100vh}
+nav.sidebar{
+  width:var(--sidebar-w);flex:0 0 var(--sidebar-w);background:#fff;border-right:1px solid var(--gris-borde);
+  position:fixed;top:var(--header-h);bottom:0;left:0;overflow-y:auto;padding:.6rem 0 2rem;z-index:90}
+.nav-group{padding:.15rem 0}
+.nav-item{display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:.55rem 1rem .55rem 1.1rem;font-size:.9rem;color:var(--texto);border-left:3px solid transparent;line-height:1.35}
+.nav-item:hover{background:var(--marca-soft-2)}
+.nav-item.active{background:var(--marca-soft);border-left-color:var(--marca);color:var(--marca);font-weight:600}
+.nav-item .nav-num{font-size:.72rem;color:var(--texto-sec);display:block}
+.nav-item.active .nav-num{color:var(--marca-2)}
+.nav-sub{padding-left:1.9rem;font-size:.82rem;color:var(--texto-sec);padding-top:.35rem;padding-bottom:.35rem;border-left:3px solid transparent;cursor:pointer;display:block;width:100%;text-align:left;background:none;border-top:none;border-right:none;border-bottom:none}
+.nav-sub:hover{color:var(--marca-2)}
+.nav-sub.active{color:var(--marca);font-weight:600}
+.nav-section-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--texto-sec);
+  padding:.9rem 1rem .3rem;font-weight:700}
+
+main{flex:1 1 auto;margin-left:var(--sidebar-w);padding:1.6rem clamp(1rem,4vw,2.4rem) 4rem;max-width:100%;min-width:0}
+.content{max-width:820px;margin:0 auto}
+
+/* ---------- Backdrop (mobile) ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:85;display:none}
+.backdrop.open{display:block}
+
+/* ---------- Content typography ---------- */
+.page-title{font-size:1.55rem;color:var(--marca);font-weight:700;margin:.2rem 0 1rem;line-height:1.25}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--marca-2);font-weight:700;margin-bottom:.2rem}
+.content h2{font-size:1.2rem;color:var(--marca);font-weight:700;margin:1.8rem 0 .6rem;scroll-margin-top:calc(var(--header-h) + 12px)}
+.content h3{font-size:1.05rem;color:var(--marca-2);font-weight:700;margin:1.3rem 0 .5rem;scroll-margin-top:calc(var(--header-h) + 12px)}
+.content h4{font-size:.98rem;color:var(--texto);font-weight:700;margin:1rem 0 .4rem}
+.content p{margin:.55rem 0}
+.content ul{margin:.5rem 0;padding-left:1.3rem}
+.content li{margin:.3rem 0}
+.content blockquote{margin:.8rem 0;padding:.6rem .9rem;background:var(--marca-soft);border-left:4px solid var(--marca-3);border-radius:0 var(--radius) var(--radius) 0;color:var(--texto)}
+.content mark{background:var(--amarillo-suave);padding:0 .12em;border-radius:3px}
+.content img{max-width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--gris-borde);background:#fff;display:block;margin:.6rem auto}
+figure{margin:1rem 0}
+figcaption{font-size:.8rem;color:var(--texto-sec);text-align:center;margin-top:.3rem}
+.page-chip{display:inline-block;font-size:.66rem;color:var(--texto-sec);background:var(--gris-fondo);
+  border:1px solid var(--gris-borde);border-radius:10px;padding:.02rem .4rem;margin:.3rem 0;letter-spacing:.02em}
+hr.sep{border:none;border-top:1px solid var(--gris-borde);margin:1.4rem 0}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--gris-borde);border-radius:var(--radius);margin:.7rem 0;background:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:.85rem;min-width:420px}
+table.data th{background:var(--marca);color:#fff;text-align:left;padding:.55rem .7rem;font-size:.74rem;
+  text-transform:uppercase;letter-spacing:.03em;font-weight:600;position:sticky;top:0}
+table.data td{padding:.55rem .7rem;border-bottom:1px solid var(--gris-borde);vertical-align:top}
+table.data tr:nth-child(even) td{background:var(--marca-soft-2)}
+table.data tr:hover td{background:var(--marca-soft)}
+.table-title{font-weight:700;color:var(--marca);margin:1.4rem 0 .1rem;font-size:1rem}
+.table-filter{margin:.5rem 0 .2rem}
+.table-filter input{width:100%;max-width:320px;padding:.45rem .7rem;border:1px solid var(--gris-borde);border-radius:var(--radius);font-size:.85rem}
+.table-filter input:focus{outline:none;border-color:var(--marca-2);box-shadow:0 0 0 3px rgba(21,149,168,.15)}
+
+/* ---------- Cards / portada ---------- */
+.hero{background:linear-gradient(135deg,var(--marca) 0%,var(--marca-2) 55%,var(--marca-3) 130%);
+  color:#fff;border-radius:16px;padding:2rem 1.6rem;box-shadow:var(--shadow-lg);margin-bottom:1.4rem}
+.hero .eyebrow{color:rgba(255,255,255,.85)}
+.hero h1{font-size:1.7rem;margin:.2rem 0 .6rem;line-height:1.2;font-weight:700}
+.hero p{margin:.3rem 0;opacity:.95;font-size:.95rem}
+.hero .meta{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.hero .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.25rem .8rem;font-size:.78rem}
+.hero-search{margin-top:1.3rem;position:relative;max-width:520px}
+.hero-search input{width:100%;padding:.75rem 1rem .75rem 2.6rem;border:none;border-radius:24px;font-size:1rem}
+.hero-search input:focus{outline:none;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.hero-search::before{content:"🔍";position:absolute;left:1rem;top:50%;transform:translateY(-50%);opacity:.5}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem;margin:1rem 0}
+.chapter-card{background:#fff;border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow);
+  cursor:pointer;border-left:4px solid var(--marca-2);transition:box-shadow .2s,transform .1s}
+.chapter-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.13);transform:translateY(-1px)}
+.chapter-card .cc-num{font-size:.72rem;color:var(--marca-2);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.chapter-card .cc-title{font-size:.98rem;font-weight:700;color:var(--marca);margin:.25rem 0 .3rem;line-height:1.25}
+.chapter-card .cc-desc{font-size:.82rem;color:var(--texto-sec);line-height:1.4}
+
+.quick-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem;margin-top:.5rem}
+.tool-card{background:#fff;border:1px solid var(--gris-borde);border-radius:var(--radius);padding:.85rem 1rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;gap:.7rem;align-items:flex-start}
+.tool-card:hover{border-color:var(--marca-2);box-shadow:var(--shadow)}
+.tool-card .ic{font-size:1.4rem;line-height:1}
+.tool-card .t{font-weight:700;color:var(--marca);font-size:.9rem}
+.tool-card .d{font-size:.78rem;color:var(--texto-sec)}
+
+/* ---------- Interactive algorithm ---------- */
+.algo-toggle{display:inline-flex;gap:.3rem;background:var(--gris-fondo);border-radius:20px;padding:.2rem;margin:.4rem 0}
+.algo-toggle button{border:none;background:none;padding:.35rem .9rem;border-radius:16px;cursor:pointer;font-size:.82rem;color:var(--texto-sec);font-weight:600}
+.algo-toggle button.active{background:#fff;color:var(--marca);box-shadow:var(--shadow)}
+.algo-tree{margin:.6rem 0}
+.algo-branch{background:#fff;border:1px solid var(--gris-borde);border-left:4px solid var(--marca-3);border-radius:var(--radius);padding:.7rem .9rem;margin:.55rem 0}
+.algo-branch .cond{font-weight:700;color:var(--marca)}
+.algo-branch .arrow{color:var(--marca-2);margin:0 .3rem}
+.algo-branch .act{display:inline-block;background:var(--marca-soft);border-radius:6px;padding:.05rem .5rem;margin:.15rem .15rem 0 0;font-size:.85rem}
+.algo-sub{margin-left:1rem;padding-left:.6rem;border-left:2px dashed var(--gris-borde)}
+
+/* ---------- Perioperative lookup ---------- */
+.tool-panel{background:#fff;border:1px solid var(--gris-borde);border-radius:var(--radius);padding:1.1rem;margin:.8rem 0;box-shadow:var(--shadow)}
+.tool-panel label{display:block;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-sec);margin:.5rem 0 .25rem}
+.tool-panel select,.tool-panel input{width:100%;padding:.55rem .65rem;border:1px solid var(--gris-borde);border-radius:var(--radius);font-size:.92rem;background:#fff}
+.tool-panel select:focus,.tool-panel input:focus{outline:none;border-color:var(--marca-2);box-shadow:0 0 0 3px rgba(21,149,168,.15)}
+.result-box{margin-top:.9rem;padding:1rem;border-radius:var(--radius);background:var(--marca-soft);border:1px solid var(--marca-3)}
+.result-box .big{font-size:1.8rem;font-weight:700;color:var(--marca)}
+.result-box .lbl{font-size:.8rem;color:var(--texto-sec)}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:.12rem .55rem;border-radius:12px}
+.badge-p1{background:#fadbd8;color:#922b21}
+.badge-p2{background:#fdebd0;color:#b9770e}
+.badge-p3{background:#d5f5e3;color:#1e8449}
+.badge-blue{background:#d6eaf8;color:var(--marca)}
+
+.note-info{background:var(--amarillo-suave);border:1px solid #f0d98a;border-radius:var(--radius);padding:.7rem .9rem;font-size:.85rem;margin:.7rem 0}
+
+/* ---------- Modal ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:var(--radius);max-width:520px;width:100%;max-height:86vh;overflow-y:auto;padding:1.5rem;box-shadow:var(--shadow-lg)}
+.modal-box h2{margin:0 0 .6rem;color:var(--marca);font-size:1.25rem}
+.modal-box h3{color:var(--marca-2);font-size:.95rem;margin:1rem 0 .3rem}
+.modal-box p,.modal-box li{font-size:.88rem;color:var(--texto)}
+.modal-close{float:right;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--texto-sec);line-height:1}
+.disclaimer{background:var(--gris-fondo);border-left:4px solid var(--naranja);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem .9rem;font-size:.83rem;margin:.7rem 0}
+.modal-footer{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--gris-borde);display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--texto-sec)}
+.modal-footer a{font-weight:700}
+
+/* ---------- Misc ---------- */
+.section-footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--gris-borde);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-btn{background:#fff;border:1px solid var(--gris-borde);border-radius:var(--radius);padding:.55rem .9rem;cursor:pointer;font-size:.85rem;color:var(--marca-2);font-weight:600;max-width:48%}
+.nav-btn:hover{border-color:var(--marca-2);background:var(--marca-soft-2)}
+.nav-btn small{display:block;color:var(--texto-sec);font-weight:400;font-size:.72rem}
+.back-to-top{position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;background:var(--marca);color:#fff;border:none;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow-lg);display:none;z-index:80}
+.back-to-top.show{display:block}
+.print-only{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  :root{--sidebar-w:270px}
+  .hamburger{display:block}
+  nav.sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:var(--shadow-lg)}
+  nav.sidebar.open{transform:translateX(0)}
+  main{margin-left:0}
+  .search-wrap{display:none}
+}
+@media (max-width:600px){
+  header{padding:0 .6rem}
+  .brand h1{font-size:.92rem}
+  main{padding:1rem .9rem 3rem}
+  .hero{padding:1.4rem 1.1rem}
+  .hero h1{font-size:1.35rem}
+}
+@media all and (display-mode:standalone){
+  header{padding-top:env(safe-area-inset-top,0px);height:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+  .layout{padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+  nav.sidebar{top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+}
+@media print{
+  header,nav.sidebar,.back-to-top,.section-footer,.backdrop,.table-filter,.algo-toggle{display:none!important}
+  main{margin:0;padding:0}
+  .layout{padding-top:0}
+  .content{max-width:100%}
+  .print-only{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <div class="brand" id="brandHome">
+    <h1>Espondiloartropatías</h1>
+    <span>Guía de práctica farmacéutica · SEFH</span>
+  </div>
+  <div class="search-wrap" id="searchWrapDesktop">
+    <input type="search" id="searchInput" placeholder="Buscar en toda la guía…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchMobileBtn" aria-label="Buscar" title="Buscar">🔍</button>
+    <button class="icon-btn" id="printBtn" aria-label="Imprimir" title="Imprimir / PDF">🖨️</button>
+    <button class="icon-btn" id="infoBtn" aria-label="Información" title="Acerca de">ℹ️</button>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main id="main">
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
+<!-- Modal de búsqueda (móvil) -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box" style="max-width:600px">
+    <button class="modal-close" id="searchModalClose">×</button>
+    <h2 style="font-size:1.05rem">Buscar en la guía</h2>
+    <div class="search-wrap" style="max-width:100%;margin:0">
+      <input type="search" id="searchInputMobile" placeholder="Escribe para buscar…" autocomplete="off" style="background:var(--gris-fondo)">
+    </div>
+    <div id="searchResultsMobile" style="margin-top:.6rem"></div>
+  </div>
+</div>
+
+<!-- Modal de información -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <button class="modal-close" id="infoClose">×</button>
+    <h2>Acerca de esta aplicación</h2>
+    <p>Versión interactiva de la <strong>Guía de práctica farmacéutica en espondiloartropatías</strong>, editada por la Sociedad Española de Farmacia Hospitalaria (SEFH).</p>
+    <h3>Fuente</h3>
+    <p>El contenido reproduce la guía original (ISBN 978-84-09-87267-1, 94 páginas). Se han corregido erratas tipográficas evidentes detectadas en la conversión (p. ej. VSG, CYP3A4, TNF-α y tildes) para mejorar la legibilidad; el contenido clínico no se ha modificado.</p>
+    <p style="font-size:.82rem;color:var(--texto-sec)">Coordinador: Emilio Monte Boquet. Guía desarrollada con la colaboración sin restricciones de Novartis.</p>
+    <div class="disclaimer">
+      <strong>Aviso.</strong> Los contenidos se muestran con carácter informativo y de apoyo a la práctica farmacéutica. No sustituyen el consejo de un profesional sanitario ni las fuentes oficiales (fichas técnicas, guías clínicas vigentes). Esta herramienta es un apoyo y no debe utilizarse como único criterio para la toma de decisiones clínicas.
+    </div>
+    <div class="modal-footer">
+      <span>Aplicación creada por</span>
+      <a href="https://www.linkedin.com/in/emilio-monte-boquet" target="_blank" rel="noopener">EMB</a>
+    </div>
+  </div>
+</div>
+
+<script src="content-data.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   Guía interactiva de espondiloartropatías — lógica de la app
+   ============================================================ */
+
+/* ---------- 1. Correcciones de erratas (evidentes) ---------- */
+// Uniones de encabezados partidos por el salto de página del PDF.
+const HEADING_FIXES = [
+  ["del seguimiento farma-\n\ncoterapéutico En cada visita de seguimiento se debe",
+   "del seguimiento farmacoterapéutico\n\nEn cada visita de seguimiento se debe"],
+  ["en el ámbito de la formación y\n\neducación al paciente\n\nSe debe informar",
+   "en el ámbito de la formación y educación al paciente\n\nSe debe informar"],
+  ["en el ámbito de la coordinación\n\ncon el equipo asistencial\n\nSe considera fundamental",
+   "en el ámbito de la coordinación con el equipo asistencial\n\nSe considera fundamental"],
+  ["Actuaciones farmacéuticas en el ámbito del seguimiento\n\nfarmacoterapéutico\n\n- Evaluar",
+   "Actuaciones farmacéuticas en el ámbito del seguimiento farmacoterapéutico\n\n- Evaluar"],
+  ["en el ámbito de la coordinación\n\ncon el equipo asistencial\n\nLa coordinación con el Servicio",
+   "en el ámbito de la coordinación con el equipo asistencial\n\nLa coordinación con el Servicio"],
+  ["en la presentación clínica,\n\nprogresión de la enfermedad y calidad de vida Presentación clínica y progresión de la enfermedad Estudios recientes",
+   "en la presentación clínica, progresión de la enfermedad y calidad de vida\n\n**Presentación clínica y progresión de la enfermedad.** Estudios recientes"],
+  ["consistentes con las observaciones realizadas en otras patologías reumatológicas como la artritis reumatoide y otras enfermedades autoinmunes (29).\n\nEn la cohorte DESIR",
+   "consistentes con las observaciones realizadas en otras patologías reumatológicas como la artritis reumatoide y otras enfermedades autoinmunes (29).\n\n**Calidad de vida.** En la cohorte DESIR"]
+];
+
+// Correcciones textuales seguras (se aplican en todo el documento).
+const TEXT_FIXES = [
+  ["articualciones","articulaciones"],
+  ["sacroilicas","sacroilíacas"],
+  ["Espondiloartropatias","Espondiloartropatías"],
+  ["primeres guías","primeras guías"],
+  ["atiende del paciente","atiende al paciente"],
+  ["incluido los PROMs y PREMs","incluidos los PROMs y PREMs"],
+  ["es especifico","es específico"],
+  ["DAPSA. en el que","DAPSA, en el que"],
+  ["tratamiento dela EI","tratamiento de la EI"],
+  ["dela EI","de la EI"],
+  ["historia cínica","historia clínica"],
+  ["de acuerdos con los criterios","de acuerdo con los criterios"],
+  ["CY3A4","CYP3A4"],
+  ["Medidicines","Medicines"],
+  ["«sexo”","«sexo»"],
+  ["VGS","VSG"],
+  ["EspAaax","EspAax"],
+  ["se derivar al reumatólogo","se derivará al reumatólogo"]
+];
+
+// Correcciones aplicadas solo a prosa (no a bibliografía) para no dañar citas.
+const PROSE_FIXES = [
+  [/TNF-\s(?=[eE(]|interleucina|niveles|en\b)/g, "TNF-α "],
+  [/TNF-\s(?=,)/g, "TNF-α"]
+];
+
+// Notas de conversión a suprimir de la vista (artefactos, no contenido de la guía).
+function stripConversionNotes(md){
+  return md.split("\n").filter(function(l){
+    return !/^>\s*Nota de conversión/i.test(l.trim());
+  }).join("\n");
+}
+
+function applyTextFixes(s){
+  for (const [a,b] of TEXT_FIXES){ s = s.split(a).join(b); }
+  return s;
+}
+function applyProseFixes(s){
+  for (const [re,b] of PROSE_FIXES){ s = s.replace(re,b); }
+  return s;
+}
+
+/* ---------- 2. Preparar el markdown y trocearlo en secciones ---------- */
+function getRawMarkdown(){
+  let md = window.GUIA_MD || "";
+  // Quitar front-matter YAML.
+  md = md.replace(/^---[\s\S]*?\n---\n/, "");
+  // Quitar la nota de fidelidad inicial (metainformación de conversión).
+  md = md.replace(/^>\s*\*\*Nota de fidelidad:\*\*[\s\S]*?\n\n/, "");
+  // Aplicar uniones de encabezados.
+  for (const [a,b] of HEADING_FIXES){ md = md.split(a).join(b); }
+  md = stripConversionNotes(md);
+  md = applyTextFixes(md);
+  return md;
+}
+
+// Devuelve lista de secciones de nivel superior con su cuerpo markdown.
+function buildSections(md){
+  const lines = md.split("\n");
+  const sections = [];
+  let cur = null;
+  let seenChapter = false;
+  const slug = s => s.toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"").slice(0,60);
+
+  function push(title, level){
+    cur = {title:title.trim(), level:level, id:slug(title)+"-"+sections.length, body:[]};
+    sections.push(cur);
+  }
+
+  for (let i=0;i<lines.length;i++){
+    const line = lines[i];
+    const h1 = /^#\s+(.*)$/.exec(line);
+    const h2 = /^##\s+(.*)$/.exec(line);
+    if (h1){
+      const t = h1[1];
+      if (/^Gu[íi]a de pr[áa]ctica/i.test(t)){ // título del documento -> no crea sección visible propia
+        continue;
+      }
+      if (/Cap[íi]tulo|Bibliograf[íi]a|Anexo/i.test(t)) seenChapter = true;
+      push(t,1);
+      continue;
+    }
+    if (h2 && !seenChapter){
+      // Créditos / Índice / Prólogo como secciones propias
+      push(h2[1],1);
+      continue;
+    }
+    if (cur){ cur.body.push(line); }
+  }
+  // Descartar la sección "Índice" (redundante con la navegación) y unir su hueco.
+  return sections
+    .filter(s => !/^Índice$/i.test(s.title))
+    .map(s => ({...s, body:s.body.join("\n").trim(), isRefs:/Bibliograf[íi]a/i.test(s.title)}));
+}
+
+/* ---------- 3. Renderizador Markdown (subconjunto) ---------- */
+function escapeHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function inlineFmt(text){
+  // Proteger enlaces markdown [txt](url)
+  const links = [];
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(_,t,u){
+    links.push('<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');
+    return " L"+(links.length-1)+" ";
+  });
+  text = escapeHtml(text);
+  // Negrita
+  text = text.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  // Autolink de URLs desnudas
+  text = text.replace(/(https?:\/\/[^\s<)]+[^\s<).,;])/g, function(u){
+    return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';
+  });
+  // Restaurar enlaces markdown
+  text = text.replace(/ L(\d+) /g, function(_,i){ return links[+i]; });
+  // Saltos duros (dos espacios al final -> ya perdidos tras trim en algunos casos)
+  return text;
+}
+
+function renderMarkdown(md, opts){
+  opts = opts || {};
+  const out = [];
+  const lines = md.replace(/\r\n/g,"\n").split("\n");
+  let i=0;
+  const N=lines.length;
+  let tableCount = opts.tableStart || 0;
+
+  function isTableSep(l){ return /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(l) && l.includes("-"); }
+
+  while (i<N){
+    let line = lines[i];
+    // Vacías
+    if (!line.trim()){ i++; continue; }
+
+    // Comentario de página
+    const pg = /^<!--\s*(P[áa]gina[s]?\s*[\d\-,\s]+)\s*-->$/.exec(line.trim());
+    if (pg){ out.push('<span class="page-chip">'+escapeHtml(pg[1].replace(/\s+/g," ").trim())+'</span>'); i++; continue; }
+    if (/^<!--/.test(line.trim())){ i++; continue; }
+
+    // Encabezados
+    const h = /^(#{2,4})\s+(.*)$/.exec(line);
+    if (h){
+      const lvl = h[1].length; // 2..4
+      const txt = inlineFmt(h[2].trim());
+      const id = "h-"+(opts.idPrefix||"")+"-"+i;
+      out.push("<h"+lvl+' id="'+id+'">'+txt+"</h"+lvl+">");
+      i++; continue;
+    }
+
+    // Imagen
+    const img = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line.trim());
+    if (img){
+      out.push('<figure><img src="'+img[2]+'" alt="'+escapeHtml(img[1])+'" loading="lazy"><figcaption>'+escapeHtml(img[1])+'</figcaption></figure>');
+      i++; continue;
+    }
+
+    // Tabla
+    if (line.trim().startsWith("|") && i+1<N && isTableSep(lines[i+1])){
+      const header = line.trim();
+      const rows=[];
+      i+=2;
+      while (i<N && lines[i].trim().startsWith("|")){ rows.push(lines[i].trim()); i++; }
+      const cells = r => r.replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>c.trim());
+      const ths = cells(header).map(c=>"<th>"+inlineFmt(c)+"</th>").join("");
+      tableCount++;
+      const filterable = rows.length>6;
+      let tbody = rows.map(r=>"<tr>"+cells(r).map(c=>"<td>"+inlineFmt(c)+"</td>").join("")+"</tr>").join("");
+      const tid = "tbl-"+(opts.idPrefix||"x")+"-"+tableCount;
+      let block = "";
+      if (filterable){
+        block += '<div class="table-filter"><input type="text" placeholder="Filtrar filas de esta tabla…" data-table="'+tid+'"></div>';
+      }
+      block += '<div class="table-wrap"><table class="data" id="'+tid+'"><thead><tr>'+ths+"</tr></thead><tbody>"+tbody+"</tbody></table></div>";
+      out.push(block);
+      continue;
+    }
+
+    // Cita
+    if (line.trim().startsWith(">")){
+      const buf=[];
+      while (i<N && lines[i].trim().startsWith(">")){ buf.push(lines[i].trim().replace(/^>\s?/,"")); i++; }
+      out.push("<blockquote>"+inlineFmt(buf.join(" "))+"</blockquote>");
+      continue;
+    }
+
+    // Lista
+    if (/^\s*-\s+/.test(line)){
+      const items=[];
+      while (i<N){
+        if (/^\s*-\s+/.test(lines[i])){
+          let item = lines[i].replace(/^\s*-\s+/,"");
+          i++;
+          // líneas de continuación (texto suelto que no inicia otro bloque)
+          while (i<N && lines[i].trim() && !/^\s*-\s+/.test(lines[i]) && !/^#{2,4}\s/.test(lines[i]) && !lines[i].trim().startsWith("|") && !lines[i].trim().startsWith(">") && !/^<!--/.test(lines[i].trim()) && !/^!\[/.test(lines[i].trim())){
+            item += " "+lines[i].trim(); i++;
+          }
+          items.push(item);
+        } else if (!lines[i].trim() && i+1<N && /^\s*-\s+/.test(lines[i+1])){
+          i++; // saltar línea en blanco entre ítems
+        } else break;
+      }
+      out.push("<ul>"+items.map(it=>"<li>"+inlineFmt(it)+"</li>").join("")+"</ul>");
+      continue;
+    }
+
+    // Párrafo
+    const buf=[line];
+    i++;
+    while (i<N && lines[i].trim() && !/^#{2,4}\s/.test(lines[i]) && !lines[i].trim().startsWith("|") && !lines[i].trim().startsWith(">") && !/^\s*-\s+/.test(lines[i]) && !/^<!--/.test(lines[i].trim()) && !/^!\[/.test(lines[i].trim())){
+      buf.push(lines[i]); i++;
+    }
+    out.push("<p>"+inlineFmt(buf.join(" "))+"</p>");
+  }
+  return out.join("\n");
+}
+
+/* ---------- 4. Estado y datos ---------- */
+const RAW = getRawMarkdown();
+const SECTIONS = buildSections(RAW);
+
+// Metadatos de navegación (número + descripción para portada).
+const CHAP_DESC = {
+  "El modelo CMO":"Fundamentos del modelo Capacidad-Motivación-Oportunidad en consultas externas.",
+  "Visita inicial":"Registro, validación del tratamiento, entrevista clínica y motivacional.",
+  "Visitas de seguimiento":"Seguimiento farmacoterapéutico y estratificación de pacientes.",
+  "Atención farmacéutica":"Actuaciones por nivel de prioridad (1, 2 y 3).",
+  "Criterios de derivación":"Puntos críticos de derivación y visita de finalización."
+};
+
+// Índice de búsqueda: por sección, lista de {text} de cada párrafo/celda.
+let SEARCH_INDEX = [];
+function buildSearchIndex(){
+  SEARCH_INDEX = SECTIONS.map((s,idx)=>{
+    const plain = s.body
+      .replace(/<!--[\s\S]*?-->/g,"")
+      .replace(/[#>*|]/g," ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
+    return {idx:idx, id:s.id, title:s.title, text:plain};
+  });
+}
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+
+/* ---------- 5. Render de secciones ---------- */
+const contentEl = document.getElementById("content");
+let currentIndex = -1;
+
+function sectionNumber(title){
+  const m = /Cap[íi]tulo\s*0?(\d+)/i.exec(title);
+  return m?("Capítulo "+m[1]):null;
+}
+
+function renderPortada(){
+  const chapters = SECTIONS.map((s,i)=>({s,i})).filter(o=>/Cap[íi]tulo/i.test(o.s.title));
+  let html = '';
+  html += '<div class="hero">';
+  html += '<div class="eyebrow">Sociedad Española de Farmacia Hospitalaria · SEFH</div>';
+  html += '<h1>Guía de práctica farmacéutica en espondiloartropatías</h1>';
+  html += '<p>Versión interactiva · atención farmacéutica al paciente con espondiloartritis axial y periférica y artritis psoriásica.</p>';
+  html += '<div class="meta"><span class="pill">ISBN 978-84-09-87267-1</span><span class="pill">5 capítulos + anexo</span><span class="pill">9 tablas · 2 algoritmos</span></div>';
+  html += '<div class="hero-search"><input type="search" id="heroSearch" placeholder="Buscar tratamientos, índices, fármacos…" autocomplete="off"></div>';
+  html += '</div>';
+
+  html += '<div class="eyebrow" style="color:var(--marca-2)">Capítulos</div>';
+  html += '<div class="card-grid">';
+  chapters.forEach(o=>{
+    const num = sectionNumber(o.s.title)||"";
+    const clean = o.s.title.replace(/Cap[íi]tulo\s*0?\d+\.?\s*/i,"");
+    let desc="";
+    for (const k in CHAP_DESC){ if (o.s.title.indexOf(k)>=0){ desc=CHAP_DESC[k]; break; } }
+    html += '<div class="chapter-card" data-goto="'+o.i+'">';
+    html += '<div class="cc-num">'+num+'</div>';
+    html += '<div class="cc-title">'+escapeHtml(clean)+'</div>';
+    html += '<div class="cc-desc">'+escapeHtml(desc)+'</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  html += '<div class="eyebrow" style="color:var(--marca-2);margin-top:1.4rem">Herramientas y apartados</div>';
+  html += '<div class="quick-tools">';
+  const tools = [
+    {ic:"🧮",t:"Suspensión prequirúrgica",d:"Días sin biológico antes de cirugía mayor",act:"perioperatorio"},
+    {ic:"🔀",t:"Algoritmos de niveles",d:"Figuras 1 y 2 interactivas",go:idxByTitle("Atención farmacéutica")},
+    {ic:"📊",t:"Estratificación",d:"Variables y niveles de prioridad",go:idxByTitle("Visitas de seguimiento")},
+    {ic:"📚",t:"Bibliografía",d:"Referencias de la guía",go:idxByTitle("Bibliografía")},
+    {ic:"⚧",t:"Anexo sexo y género",d:"Espondiloartropatías axiales",go:idxByTitle("Anexo")},
+    {ic:"👥",t:"Créditos",d:"Autores y edición",go:idxByTitle("Créditos")}
+  ];
+  tools.forEach(tl=>{
+    const attr = tl.act? ('data-tool="'+tl.act+'"') : ('data-goto="'+tl.go+'"');
+    html += '<div class="tool-card" '+attr+'><div class="ic">'+tl.ic+'</div><div><div class="t">'+tl.t+'</div><div class="d">'+tl.d+'</div></div></div>';
+  });
+  html += '</div>';
+
+  contentEl.innerHTML = html;
+  window.scrollTo(0,0);
+  document.querySelectorAll("[data-goto]").forEach(el=>el.addEventListener("click",()=>goTo(+el.getAttribute("data-goto"))));
+  document.querySelectorAll("[data-tool]").forEach(el=>el.addEventListener("click",()=>openTool(el.getAttribute("data-tool"))));
+  const hs = document.getElementById("heroSearch");
+  hs.addEventListener("input",()=>{ syncSearch(hs.value); });
+  hs.addEventListener("keydown",e=>{ if(e.key==="Enter"){ document.getElementById("searchInput").value=hs.value; runSearch(hs.value,"searchResults"); openResults("searchResults"); }});
+  setActiveNav(-1);
+}
+
+function idxByTitle(part){
+  for (let i=0;i<SECTIONS.length;i++){ if (SECTIONS[i].title.indexOf(part)>=0) return i; }
+  return 0;
+}
+
+function renderSection(idx){
+  const s = SECTIONS[idx];
+  let bodyHtml = renderMarkdown(applyBodyFixes(s), {idPrefix:idx});
+  // Montar el bloque interactivo de algoritmos donde estaban las figuras inline.
+  bodyHtml = bodyHtml.replace(/<p>\s*\[\[ALGO_INTERACTIVE\]\]\s*<\/p>/, renderAlgorithmsInteractive());
+  let html = '';
+  const num = sectionNumber(s.title);
+  html += '<div class="eyebrow">'+(num? escapeHtml(num) : 'Guía SEFH')+'</div>';
+  html += '<h1 class="page-title">'+escapeHtml(s.title.replace(/^Cap[íi]tulo\s*0?\d+\.?\s*/i,''))+'</h1>';
+  html += bodyHtml;
+
+  // Herramienta interactiva contextual
+  if (/Criterios de derivación/i.test(s.title)){
+    html += '<hr class="sep"><h2>Herramienta · Suspensión prequirúrgica</h2>'+renderPerioperatorio();
+  }
+  if (/Visitas de seguimiento/i.test(s.title)){
+    html += renderEstratificacionTool();
+  }
+
+  // Navegación anterior/siguiente
+  html += '<div class="section-footer">';
+  if (idx>0){ const p=SECTIONS[idx-1]; html += '<button class="nav-btn" data-goto="'+(idx-1)+'"><small>← Anterior</small>'+escapeHtml(shortTitle(p.title))+'</button>'; } else { html+='<span></span>'; }
+  if (idx<SECTIONS.length-1){ const n=SECTIONS[idx+1]; html += '<button class="nav-btn" style="text-align:right;margin-left:auto" data-goto="'+(idx+1)+'"><small>Siguiente →</small>'+escapeHtml(shortTitle(n.title))+'</button>'; }
+  html += '</div>';
+
+  contentEl.innerHTML = html;
+  window.scrollTo(0,0);
+  currentIndex = idx;
+  setActiveNav(idx);
+  bindDynamic();
+}
+
+function shortTitle(t){ return t.replace(/Cap[íi]tulo\s*0?(\d+)\.?\s*/i,"Cap. $1 · ").slice(0,42); }
+
+function applyBodyFixes(s){
+  let b = s.body;
+  if (!s.isRefs) b = applyProseFixes(b);
+  // En "Atención farmacéutica": sustituir las 2 figuras inline por el bloque interactivo (evita duplicar).
+  if (/Atención farmacéutica/i.test(s.title)){
+    b = b.replace(/### Figura 1\.[\s\S]*?\n(?=<!-- Página 43 -->)/, "\n[[ALGO_INTERACTIVE]]\n\n");
+  }
+  return b;
+}
+
+/* ---------- 6. Algoritmos interactivos ---------- */
+function renderAlgorithmsInteractive(){
+  const A = window.GUIA_ALGORITMOS || {};
+  function branchHtml(fig){
+    if (!fig) return "";
+    let h = '<div class="algo-tree">';
+    fig.ramas.forEach(r=>{
+      const acts = (r.acciones||[r.accion]).filter(Boolean);
+      h += '<div class="algo-branch"><span class="cond">'+escapeHtml(r.condicion)+'</span>';
+      acts.forEach(a=>{ h += '<span class="arrow">→</span><span class="act">'+escapeHtml(a)+'</span>'; });
+      h += '</div>';
+    });
+    h += '</div><div style="font-size:.8rem;color:var(--texto-sec)">'+escapeHtml(fig.fuente||"")+'</div>';
+    return h;
+  }
+  let html = '<hr class="sep"><h2>Algoritmos interactivos de monitorización de niveles</h2>';
+  html += '<p style="font-size:.88rem;color:var(--texto-sec)">Alterna entre la imagen original de la guía y la vista estructurada navegable.</p>';
+  [["figura_1","Figura 1 · Fallo de tratamiento","assets/figura_1_algoritmo_fallo_tratamiento.png"],
+   ["figura_2","Figura 2 · Remisión mantenida","assets/figura_2_algoritmo_remision_mantenida.png"]].forEach((f,k)=>{
+    const fig=A[f[0]];
+    html += '<div style="margin-top:1rem"><strong style="color:var(--marca)">'+escapeHtml(f[1])+'</strong>';
+    html += '<div class="algo-toggle" data-algo="'+k+'"><button class="active" data-view="img">🖼️ Imagen</button><button data-view="tree">🔀 Estructura</button></div>';
+    html += '<div id="algo-img-'+k+'"><figure><img src="'+f[2]+'" alt="'+escapeHtml(f[1])+'" loading="lazy"></figure></div>';
+    html += '<div id="algo-tree-'+k+'" style="display:none">'+branchHtml(fig)+'</div>';
+    html += '</div>';
+  });
+  return html;
+}
+
+/* ---------- 7. Herramienta perioperatoria (Tabla 9) ---------- */
+function getTable(num){ return (window.GUIA_TABLAS||[]).find(t=>t.numero===num); }
+function renderPerioperatorio(){
+  const t9 = getTable(9);
+  let opts = '<option value="">— Selecciona fármaco e intervalo —</option>';
+  if (t9){ t9.filas.forEach((f,i)=>{ opts += '<option value="'+i+'">'+escapeHtml(f[0])+'</option>'; }); }
+  let html = '<div class="tool-panel">';
+  html += '<p style="margin-top:0;font-size:.88rem;color:var(--texto-sec)">Según la Tabla 9 (recomendaciones ACR/AAHKS). La medicación se reanuda como mínimo 14 días tras la cirugía, individualizando por paciente.</p>';
+  html += '<label>Fármaco e intervalo de dosificación</label><select id="periFarmaco">'+opts+'</select>';
+  html += '<div id="periResult"></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- 8. Herramienta de estratificación ---------- */
+function renderEstratificacionTool(){
+  let html = '<hr class="sep"><h2>Consulta rápida · Niveles de prioridad</h2>';
+  html += '<div class="tool-panel">';
+  html += '<p style="margin-top:0">La estratificación (modelo SEFH de inmunomediadas, 23 variables) clasifica al paciente en tres niveles según la puntuación total:</p>';
+  html += '<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0">';
+  html += '<div style="flex:1;min-width:180px;background:#fadbd8;border-radius:var(--radius);padding:.7rem"><span class="badge badge-p1">Prioridad 1</span><div style="margin-top:.3rem;font-size:.85rem">≥ 31 puntos · o cualquier paciente embarazada / con deseo gestacional. Revisión <strong>semestral</strong>.</div></div>';
+  html += '<div style="flex:1;min-width:180px;background:#fdebd0;border-radius:var(--radius);padding:.7rem"><span class="badge badge-p2">Prioridad 2</span><div style="margin-top:.3rem;font-size:.85rem">18–30 puntos. Revisión <strong>anual</strong> (o antes si hay cambios de tratamiento).</div></div>';
+  html += '<div style="flex:1;min-width:180px;background:#d5f5e3;border-radius:var(--radius);padding:.7rem"><span class="badge badge-p3">Prioridad 3</span><div style="margin-top:.3rem;font-size:.85rem">≤ 17 puntos. Revisión según criterio del farmacéutico o ante cambios de tratamiento.</div></div>';
+  html += '</div>';
+  html += '<div class="note-info"><strong>Regla directa:</strong> toda paciente embarazada o con deseo de embarazo se asigna a <strong>Prioridad 1</strong>, con independencia de la puntuación. En pediatría se aplica el Modelo de pacientes crónicos pediátricos de la SEFH.</div>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- 9. Eventos dinámicos tras render ---------- */
+function bindDynamic(){
+  // goto buttons
+  contentEl.querySelectorAll("[data-goto]").forEach(el=>el.addEventListener("click",()=>goTo(+el.getAttribute("data-goto"))));
+  // filtros de tabla
+  contentEl.querySelectorAll(".table-filter input").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      const tbl=document.getElementById(inp.getAttribute("data-table"));
+      if(!tbl) return;
+      const q=norm(inp.value);
+      tbl.querySelectorAll("tbody tr").forEach(tr=>{
+        tr.style.display = norm(tr.textContent).includes(q)?"":"none";
+      });
+    });
+  });
+  // toggles de algoritmo
+  contentEl.querySelectorAll(".algo-toggle").forEach(tg=>{
+    const k=tg.getAttribute("data-algo");
+    tg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      tg.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      const v=b.getAttribute("data-view");
+      document.getElementById("algo-img-"+k).style.display = v==="img"?"":"none";
+      document.getElementById("algo-tree-"+k).style.display = v==="tree"?"":"none";
+    }));
+  });
+  // perioperatorio
+  const pf=document.getElementById("periFarmaco");
+  if (pf){
+    pf.addEventListener("change",()=>{
+      const t9=getTable(9); const res=document.getElementById("periResult");
+      if (pf.value===""){ res.innerHTML=""; return; }
+      const fila=t9.filas[+pf.value];
+      res.innerHTML='<div class="result-box"><div class="lbl">'+escapeHtml(fila[0])+'</div><div class="big">'+escapeHtml(fila[1])+' días</div><div class="lbl">sin medicación antes de la cirugía</div></div>';
+    });
+  }
+}
+
+/* ---------- 10. Navegación ---------- */
+function goTo(idx){ location.hash = "#s"+idx; }
+function goHome(){ location.hash = "#inicio"; }
+
+function handleHash(){
+  const h=location.hash;
+  closeSidebar();
+  if (!h || h==="#inicio" || h==="#"){ renderPortada(); return; }
+  const m=/^#s(\d+)$/.exec(h);
+  if (m){ const i=+m[1]; if (i>=0&&i<SECTIONS.length){ renderSection(i); return; } }
+  const mq=/^#s(\d+)\?q=(.+)$/.exec(h);
+  renderPortada();
+}
+window.addEventListener("hashchange",handleHash);
+
+/* ---------- 11. Sidebar ---------- */
+function buildSidebar(){
+  const nav=document.getElementById("sidebar");
+  let html='';
+  html+='<button class="nav-item" data-home="1" style="font-weight:600">🏠 Portada</button>';
+  let inChapters=false, labeled={};
+  SECTIONS.forEach((s,i)=>{
+    const isChap=/Cap[íi]tulo/i.test(s.title);
+    const isBib=/^Bibliograf/i.test(s.title);
+    const isAnexo=/Anexo/i.test(s.title);
+    if (isChap && !labeled.chap){ html+='<div class="nav-section-label">Capítulos</div>'; labeled.chap=true; }
+    if ((isBib||isAnexo) && !labeled.extra){ html+='<div class="nav-section-label">Referencias y anexo</div>'; labeled.extra=true; }
+    const num=sectionNumber(s.title);
+    const clean=s.title.replace(/Cap[íi]tulo\s*0?\d+\.?\s*/i,"");
+    html+='<button class="nav-item" data-idx="'+i+'">'+(num?'<span class="nav-num">'+num+'</span>':'')+escapeHtml(clean)+'</button>';
+  });
+  nav.innerHTML=html;
+  nav.querySelector("[data-home]").addEventListener("click",goHome);
+  nav.querySelectorAll("[data-idx]").forEach(b=>b.addEventListener("click",()=>goTo(+b.getAttribute("data-idx"))));
+}
+function setActiveNav(idx){
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.classList.toggle("active", b.getAttribute("data-idx")===String(idx));
+  });
+}
+
+/* ---------- 12. Búsqueda ---------- */
+function makeSnippet(text,q){
+  const nt=norm(text), nq=norm(q);
+  const pos=nt.indexOf(nq);
+  if (pos<0) return escapeHtml(text.slice(0,120))+"…";
+  const start=Math.max(0,pos-45), end=Math.min(text.length,pos+q.length+70);
+  let snip=(start>0?"…":"")+text.slice(start,end)+(end<text.length?"…":"");
+  // resaltar
+  const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+  return escapeHtml(snip).replace(new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>");
+}
+function runSearch(q,targetId){
+  const box=document.getElementById(targetId);
+  q=(q||"").trim();
+  if (q.length<2){ box.innerHTML='<div class="sr-empty">Escribe al menos 2 caracteres…</div>'; return []; }
+  const nq=norm(q);
+  const results=[];
+  SEARCH_INDEX.forEach(sec=>{
+    const nt=norm(sec.text);
+    let from=0, count=0, firstPos=-1;
+    while (count<3){
+      const p=nt.indexOf(nq,from);
+      if (p<0) break;
+      if (firstPos<0) firstPos=p;
+      count++; from=p+nq.length;
+    }
+    if (count>0){ results.push({sec, count, firstPos}); }
+  });
+  results.sort((a,b)=>b.count-a.count);
+  if (!results.length){ box.innerHTML='<div class="sr-empty">Sin resultados para «'+escapeHtml(q)+'»</div>'; return []; }
+  let html='<div class="sr-head">'+results.reduce((a,r)=>a+r.count,0)+' coincidencias en '+results.length+' apartados</div>';
+  results.forEach(r=>{
+    const snipSource=r.sec.text.slice(Math.max(0,r.firstPos-45));
+    html+='<div class="sr-item" data-idx="'+r.sec.idx+'" data-q="'+encodeURIComponent(q)+'">'+
+      '<div class="sr-sec">'+escapeHtml(r.sec.title)+'  ·  '+r.count+' coinc.</div>'+
+      '<div class="sr-snip">'+makeSnippet(r.sec.text.slice(Math.max(0,r.firstPos-50), r.firstPos+140), q)+'</div>'+
+      '</div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll(".sr-item").forEach(it=>it.addEventListener("click",()=>{
+    const idx=+it.getAttribute("data-idx");
+    const q2=decodeURIComponent(it.getAttribute("data-q"));
+    closeResults("searchResults"); closeSearchModal();
+    goToAndHighlight(idx,q2);
+  }));
+  return results;
+}
+function goToAndHighlight(idx,q){
+  const doHi=()=>{ highlightInContent(q); };
+  if (currentIndex===idx){ doHi(); }
+  else {
+    // render then highlight
+    location.hash="#s"+idx;
+    setTimeout(doHi,60);
+  }
+}
+function highlightInContent(q){
+  if (!q) return;
+  const nq=norm(q);
+  const walker=document.createTreeWalker(contentEl,NodeFilter.SHOW_TEXT,null);
+  const hits=[];
+  let node;
+  while (node=walker.nextNode()){
+    if (norm(node.nodeValue).includes(nq) && node.parentNode && !/SCRIPT|STYLE/.test(node.parentNode.nodeName)) hits.push(node);
+  }
+  let first=null;
+  hits.forEach(n=>{
+    const txt=n.nodeValue; const nt=norm(txt); let idx=nt.indexOf(nq);
+    if (idx<0) return;
+    const frag=document.createDocumentFragment(); let last=0;
+    while (idx>=0){
+      frag.appendChild(document.createTextNode(txt.slice(last,idx)));
+      const mk=document.createElement("mark"); mk.textContent=txt.slice(idx,idx+q.length); frag.appendChild(mk);
+      if(!first) first=mk;
+      last=idx+q.length; idx=nt.indexOf(nq,last);
+    }
+    frag.appendChild(document.createTextNode(txt.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+  if (first){ first.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+function openResults(id){ document.getElementById(id).classList.add("open"); }
+function closeResults(id){ const e=document.getElementById(id); if(e) e.classList.remove("open"); }
+function syncSearch(v){
+  const di=document.getElementById("searchInput"); if (di) di.value=v;
+}
+
+/* ---------- 13. UI: sidebar móvil, modales ---------- */
+const sidebar=document.getElementById("sidebar");
+const backdrop=document.getElementById("backdrop");
+function openSidebar(){ sidebar.classList.add("open"); backdrop.classList.add("open"); }
+function closeSidebar(){ sidebar.classList.remove("open"); backdrop.classList.remove("open"); }
+document.getElementById("hamburger").addEventListener("click",()=>{ sidebar.classList.contains("open")?closeSidebar():openSidebar(); });
+backdrop.addEventListener("click",closeSidebar);
+document.getElementById("brandHome").addEventListener("click",goHome);
+
+// Info modal
+const infoModal=document.getElementById("infoModal");
+document.getElementById("infoBtn").addEventListener("click",()=>infoModal.classList.add("open"));
+document.getElementById("infoClose").addEventListener("click",()=>infoModal.classList.remove("open"));
+infoModal.addEventListener("click",e=>{ if(e.target===infoModal) infoModal.classList.remove("open"); });
+
+// Print
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+
+// Search modal (móvil)
+const searchModal=document.getElementById("searchModal");
+function closeSearchModal(){ searchModal.classList.remove("open"); }
+document.getElementById("searchMobileBtn").addEventListener("click",()=>{
+  searchModal.classList.add("open");
+  setTimeout(()=>document.getElementById("searchInputMobile").focus(),50);
+});
+document.getElementById("searchModalClose").addEventListener("click",closeSearchModal);
+searchModal.addEventListener("click",e=>{ if(e.target===searchModal) closeSearchModal(); });
+document.getElementById("searchInputMobile").addEventListener("input",e=>runSearch(e.target.value,"searchResultsMobile"));
+
+// Desktop search
+const si=document.getElementById("searchInput");
+si.addEventListener("input",()=>{ runSearch(si.value,"searchResults"); openResults("searchResults"); });
+si.addEventListener("focus",()=>{ if(si.value.trim().length>=2) openResults("searchResults"); });
+document.addEventListener("click",e=>{
+  const w=document.getElementById("searchWrapDesktop");
+  if (w && !w.contains(e.target)) closeResults("searchResults");
+});
+
+function openTool(name){
+  if (name==="perioperatorio"){
+    const i=idxByTitle("Criterios de derivación");
+    location.hash="#s"+i;
+    setTimeout(()=>{ const el=document.querySelector('#periFarmaco'); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },80);
+  }
+}
+
+// Back to top
+const btt=document.getElementById("backToTop");
+window.addEventListener("scroll",()=>{ btt.classList.toggle("show",window.scrollY>500); });
+btt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* ---------- 14. Init ---------- */
+buildSearchIndex();
+buildSidebar();
+handleHash();
+
+// Service worker (solo si se sirve por http/https)
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("service-worker.js").catch(()=>{}); });
+}
+</script>
+</body>
+</html>
