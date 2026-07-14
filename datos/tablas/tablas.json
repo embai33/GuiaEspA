@@ -1,0 +1,544 @@
+[
+  {
+    "numero": 1,
+    "titulo": "Aspectos a tener en cuenta durante las visitas de seguimiento",
+    "columnas": [
+      "Aspecto",
+      "Contenido"
+    ],
+    "filas": [
+      [
+        "Fecha de la visita",
+        "Fecha de la visita."
+      ],
+      [
+        "Efectividad-validación farmacéutica",
+        "Valoración del objetivo terapéutico: revisar seguimiento/indicaciones del médico, analíticas, etc.; revisión del tratamiento integral y posibles cambios: revisión de interacciones; estimación de la adherencia por registros de dispensación de farmacia (RDF) y cálculo de la tasa de posesión de la medicación (TPM); revisión de PROM/PREMs."
+      ],
+      [
+        "Entrevista clínica y motivacional con el paciente",
+        "Diálogo con el paciente sobre su tratamiento: datos de seguridad, datos de adherencia (confirmar datos de estimación de adherencia y aplicar cuestionarios), revisión de la técnica de administración si procede, etc.; resolución de dudas, recordar objetivo terapéutico y motivar la corresponsabilidad del paciente."
+      ],
+      [
+        "Información y formación",
+        "Información y formación oral, escrita y/o canal de información disponible."
+      ],
+      [
+        "Registro de datos",
+        "Dispensaciones (registro de lote); informe en la historia clínica: registro de problemas detectados y plan farmacoterapéutico."
+      ],
+      [
+        "Estratificación",
+        "Evaluación del riesgo de morbilidad farmacoterapéutica y estratificación del paciente."
+      ]
+    ],
+    "paginas_fuente": [
+      22
+    ]
+  },
+  {
+    "numero": 2,
+    "titulo": "Calculadoras, índices y cuestionarios utilizados en el seguimiento de EspA",
+    "columnas": [
+      "Recurso",
+      "URL"
+    ],
+    "filas": [
+      [
+        "Cuestionario BASDAI",
+        "https://gresser.es/INDICES/BASDAI.pdf"
+      ],
+      [
+        "Calculadora ASDAS",
+        "http://www.gresser.es"
+      ],
+      [
+        "Calculadora DAS28",
+        "http://www.gresser.es"
+      ],
+      [
+        "Calculadora PASI",
+        "http://www.gresser.es"
+      ],
+      [
+        "Calculadora FRAX",
+        "http://www.gresser.es"
+      ],
+      [
+        "Cuestionario de calidad de vida en espondilitis anquilosante (ASQoL)",
+        "http://www.gresser.es/INDICES/ASQoL_ES.pdf"
+      ],
+      [
+        "Cuestionario ASAS-HI",
+        "https://gresser.es/INDICES/ASAS%20HI.pdf"
+      ],
+      [
+        "Cuestionario índice funcional de la espondilitis anquilosante de Bath (BASFI)",
+        "https://gresser.es/INDICES/BASFI-espa%c3%b1ol%20numerica.pdf"
+      ],
+      [
+        "Cuestionario HAQ",
+        "https://gresser.es/INDICES/HAQ_ES.pdf"
+      ]
+    ],
+    "paginas_fuente": [
+      24
+    ]
+  },
+  {
+    "numero": 3,
+    "titulo": "Valoración de la efectividad del tratamiento según la forma de espondiloartritis",
+    "columnas": [
+      "Patología",
+      "Buena respuesta",
+      "Remisión clínica",
+      "Mínima actividad inflamatoria (MAI)"
+    ],
+    "filas": [
+      [
+        "EspAax / APs axial",
+        "Mejoría clínicamente importante: disminución ASDAS ≥ 1,1. Mejoría relevante: disminución ASDAS ≥ 2,0. Alternativamente: BASDAI50 y VGM (disminución absoluta en 2 o más puntos respecto al valor previo) y disminución del 50% (o una disminución absoluta de más de 2 puntos respecto a los valores previos) en al menos uno de los siguientes: VGP, dolor axial nocturno (si ambos previos al tratamiento eran > 4), o disminución de VSG y/o PCR, si previamente estaban elevadas.",
+        "ASDAS-PCR < 1,3. Alternativamente: BASDAI, VGM y VGP ≤ 2.",
+        "ASDAS-PCR < 2,1. Alternativamente: BASDAI, VGM y VGP < 4."
+      ],
+      [
+        "EspAp",
+        "Disminución ≥ 50% del recuento articular (sobre 44 articulaciones) y VGM, y disminución ≥ 50% de uno de estos criterios: VGP o VGS y/o PCR, si previamente estaban elevadas.",
+        "",
+        ""
+      ],
+      [
+        "Formas poliarticulares puras",
+        "Se considera clínicamente relevante alcanzar ACR20.",
+        "DAS28 < 2,6.",
+        "DAS28 < 3,2."
+      ],
+      [
+        "Formas oligoarticulares",
+        "No existe ningún criterio claro de respuesta al tratamiento. VGM (evalúa individualmente al paciente y tiene en cuenta el tipo de articulación afectada y el impacto que esta produce en el sujeto).",
+        "",
+        ""
+      ],
+      [
+        "APs",
+        "",
+        "",
+        "Al menos 5 de los 7 criterios: NAD ≤ 1; NAT ≤ 1; PASI ≤ 1 o BSA ≤ 3%; EVN dolor ≤ 15; EVN actividad ≤ 20; HAQ ≤ 0,5; número de entesis dolorosas ≤ 1."
+      ]
+    ],
+    "paginas_fuente": [
+      26,
+      27
+    ],
+    "notas": "Se mantiene \"VGS\" tal como aparece en la tabla del PDF; se ha señalado como posible errata en el informe de incidencias."
+  },
+  {
+    "numero": 4,
+    "titulo": "Periodicidad para valorar al paciente de acuerdo al modelo de estratificación de enfermedades inflamatorias inmunomediadas de la SEFH",
+    "columnas": [
+      "Población/nivel",
+      "Periodicidad"
+    ],
+    "filas": [
+      [
+        "Todos los pacientes",
+        "Al inicio del tratamiento."
+      ],
+      [
+        "Pacientes prioridad 1",
+        "Periodicidad semestral."
+      ],
+      [
+        "Pacientes prioridad 2",
+        "Periodicidad anual salvo que se cumpla alguna de las siguientes situaciones: a) decisión del profesional; b) cuando exista algún cambio en el tratamiento dela EI."
+      ],
+      [
+        "Pacientes prioridad 3",
+        "En el caso que se detecte la necesidad debido a: a) decisión del profesional; b) cuando exista algún cambio en el tratamiento dela EI."
+      ]
+    ],
+    "paginas_fuente": [
+      33
+    ],
+    "notas": "Se conserva \"dela EI\" tal como figura en el PDF."
+  },
+  {
+    "numero": 5,
+    "titulo": "Actuaciones de atención farmacéutica en el paciente con EspA",
+    "columnas": [
+      "Ámbito",
+      "Actuación",
+      "Nivel"
+    ],
+    "filas": [
+      [
+        "Seguimiento farmacoterapéutico",
+        "Eficacia nuevo tratamiento (protocolos, guías de práctica clínica)",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Algoritmos de líneas de tratamiento",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Eficiencia (condiciones de financiación en España recogidas en BIFIMED)",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Conveniencia",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Precauciones y/o contraindicaciones",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Criterios de ajustes de dosificación",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Medicamentos concomitantes, incluidos modificadores de los síntomas, automedicación, medicina alternativa, plantas medicinales, procediendo a la conciliación del tratamiento completo, revisión de interacciones, inicialmente y en caso de cambios de tratamiento",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Comorbilidades (manifestaciones extraarticulares)",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Evaluación de la efectividad",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Optimización de la terapia biológica",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Monitorización niveles séricos de fármacos biológicos",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Seguridad (reacciones adversas, contraindicaciones)",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Criterios para la derivación al reumatólogo y/o finalización de tratamiento (ajustes de dosis, cambio de vía de administración)",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Evaluación continua de la adherencia de todos los medicamentos prescritos y desarrollo de intervenciones específicas orientadas a fomentarla y mejorarla en caso de pacientes con baja adherencia, consensuadas con el equipo asistencial",
+        "Prioridad 3"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Nivel de conocimiento de las reacciones adversas del tratamiento y sobre su prevención",
+        "Prioridad 1"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Plan de acción entre niveles asistenciales para la consecución de los objetivos farmacoterapéuticos mediante la definición de vías de comunicación permanente",
+        "Prioridad 1"
+      ],
+      [
+        "Seguimiento farmacoterapéutico",
+        "Objetivos a corto plazo según el modelo CMO",
+        "Prioridad 1"
+      ],
+      [
+        "Formación, educación y seguimiento del paciente",
+        "Promoción de la adherencia",
+        "Prioridad 3"
+      ],
+      [
+        "Formación, educación y seguimiento del paciente",
+        "Información y resolución de dudas relacionadas con la enfermedad, el tratamiento y estilos de vida saludables",
+        "Prioridad 3"
+      ],
+      [
+        "Formación, educación y seguimiento del paciente",
+        "Fomento de un paciente activo, informado y corresponsable con su tratamiento",
+        "Prioridad 3"
+      ],
+      [
+        "Formación, educación y seguimiento del paciente",
+        "Uso de nuevas tecnologías. Proporción de recursos web y apps con fines informativos y de seguimiento. Programas de telefarmacia",
+        "Prioridad 3"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Unificación de criterios entre los diferentes profesionales sanitarios (médico y enfermería) y niveles asistenciales (atención primaria, especializada y oficina de farmacia), estableciendo un plan de actuación",
+        "Prioridad 3"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Participación del FH en comités de biológicos",
+        "Prioridad 3"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Colaboración con asociaciones de pacientes",
+        "Prioridad 3"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Desarrollo de programas orientados a cumplir objetivos en relación a la farmacoterapia",
+        "Prioridad 3"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Coordinación social, con los servicios sociales o con los servicios psicológicos y psiquiátricos del centro hospitalario",
+        "Prioridad 2"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Definición de actuaciones consensuadas específicas para cada paciente entre los diferentes profesionales sanitarios de todos los niveles asistenciales implicados que se registren en la historia clínica del paciente",
+        "Prioridad 2"
+      ],
+      [
+        "Coordinación con el equipo asistencial",
+        "Realización de reuniones periódicas con el servicio de Reumatología para la coordinación sobre indicadores de eficacia y adherencia del paciente",
+        "Prioridad 1"
+      ]
+    ],
+    "paginas_fuente": [
+      37,
+      38
+    ]
+  },
+  {
+    "numero": 6,
+    "titulo": "Vida media de los fármacos en los que se realiza medición de niveles de fármacos y anticuerpos",
+    "columnas": [
+      "Fármaco",
+      "Tiempo de vida media (días)"
+    ],
+    "filas": [
+      [
+        "Adalimumab",
+        "10 - 14"
+      ],
+      [
+        "Golimumab",
+        "12"
+      ],
+      [
+        "Infliximab",
+        "9 - 11,5"
+      ],
+      [
+        "Certolizumab pegol",
+        "14"
+      ],
+      [
+        "Etanercept",
+        "3 - 4,8"
+      ],
+      [
+        "Tocilizumab",
+        "11 - 21"
+      ]
+    ],
+    "paginas_fuente": [
+      43
+    ],
+    "notas": "Adaptado de Rosas, J. et al. 2020."
+  },
+  {
+    "numero": 7,
+    "titulo": "Aplicaciones móviles gratuitas en español para la promoción de la adherencia, disponibles para Android e iOS",
+    "columnas": [
+      "Aplicación",
+      "Descripción"
+    ],
+    "filas": [
+      [
+        "MyTherapy",
+        "Permite el registro de la toma de medicación, la duración de tratamiento, constantes vitales y síntomas. Entre sus funciones principales se encuentra el ajuste de los registros. Permite el registro de medicamentos escaneando el código de barras o introduciendo el nombre de los medicamentos. Además, dispone de un listado de constantes para recabar y llevar a cabo un seguimiento."
+      ],
+      [
+        "MediSafe",
+        "Se trata de un “pastillero virtual” que se llena de pastillas cuando se escanea el código de barras de la caja del medicamento con la cámara de fotos del dispositivo móvil. Envía alertas de medicación al paciente. Permite realizar el seguimiento de las tomas desde otro dispositivo móvil. Permite la generación de informes de progreso, para mostrar al médico o al farmacéutico. Recordatorio de reposición: la aplicación manda una alarma cuando la medicación se está acabando."
+      ],
+      [
+        "Recordatorio de Medicamentos",
+        "Sencilla de manejar y con pocas funciones. Permite programar alarmas para las tomas de medicación. También dispone de aviso cuando se está agotando la medicación."
+      ]
+    ],
+    "paginas_fuente": [
+      45,
+      46
+    ]
+  },
+  {
+    "numero": 8,
+    "titulo": "Recursos web de interés para pacientes",
+    "columnas": [
+      "Categoría",
+      "Recurso/Descripción",
+      "URL"
+    ],
+    "filas": [
+      [
+        "Servicios de farmacia",
+        "Información terapéutica: medicamentos, consejos nutricionales, información general",
+        "https://www.ufpelafe.com/medicamentos"
+      ],
+      [
+        "Servicios de farmacia",
+        "Información terapéutica: medicamentos, tutoriales para la correcta administración de medicamentos parenterales, información general",
+        "http://tufarmaceuticodeguardia.org"
+      ],
+      [
+        "Sociedades científicas",
+        "Sociedad Española de Reumatología (SER)",
+        "https://www.ser.es"
+      ],
+      [
+        "Sociedades científicas",
+        "Inforeuma: web de la Sociedad Española de Reumatología con contenidos prácticos para pacientes",
+        "https://inforeuma.com"
+      ],
+      [
+        "Sociedades científicas",
+        "Guía de práctica clínica para el tratamiento de la espondiloartritis axial y la artritis psoriásica. Información para pacientes",
+        "https://inforeuma.com/wp-content/uploads/2016/03/aprendiendo_a_convivir_con_la_espondilitis_anquilosante.pdf"
+      ],
+      [
+        "Sociedades científicas",
+        "Actividad física y ejercicio en espondiloartritis",
+        "https://inforeuma.com/wp-content/uploads/2021/11/Reumafit_2021_v9.pdf"
+      ],
+      [
+        "Sociedades científicas",
+        "Información de salud. Espondilitis anquilosante. Instituto Nacional de Artritis y Enfermedades Musculoesqueléticas y de la Piel (NIH)",
+        "https://www.niams.nih.gov/es/informacion-de-salud/espondilitis-anquilosante"
+      ],
+      [
+        "Asociaciones de pacientes",
+        "Asociación de personas con enfermedades crónicas inflamatorias inmunomediadas",
+        "https://unimid.es"
+      ],
+      [
+        "Asociaciones de pacientes",
+        "Liga Reumatológica Española (LIRE). Asociación Española de Enfermedades Reumáticas y Músculo Esqueléticas (ERyMEs)",
+        "https://www.lire.es"
+      ],
+      [
+        "Asociaciones de pacientes",
+        "Coordinadora Nacional de Artritis. Agrupa a más de 20 asociaciones en España",
+        "https://www.conartritis.org"
+      ],
+      [
+        "Asociaciones de pacientes",
+        "Acción psoriasis: Asociación de pacientes de psoriasis y artritis psoriásica",
+        "https://www.accionpsoriasis.org"
+      ],
+      [
+        "Red de escuelas de pacientes",
+        "Red de escuelas de pacientes",
+        "http://www.escuelas.mscbs.gob.es/"
+      ],
+      [
+        "Organismos",
+        "Información de salud. Espondilitis anquilosante. Instituto Nacional de Artritis y Enfermedades Musculoesqueléticas y de la Piel (NIH)",
+        "https://www.niams.nih.gov/es/informacion-de-salud/espondilitis-anquilosante"
+      ],
+      [
+        "Laboratorios farmacéuticos",
+        "Contenidos sobre enfermedades inmunomediadas: espondilitis anquilosante y artritis psoriásica",
+        "https://abbviecare.es/"
+      ],
+      [
+        "Laboratorios farmacéuticos",
+        "Contenidos para pacientes sobre enfermedades reumatológicas, tratamientos, hábitos de vida saludables y otros recursos",
+        "https://ucbcares.es/pacientes/enfermedades-reumaticas/es"
+      ]
+    ],
+    "paginas_fuente": [
+      48,
+      49
+    ]
+  },
+  {
+    "numero": 9,
+    "titulo": "Recomendaciones de suspensión previa del tratamiento biológico en cirugía mayor electiva",
+    "columnas": [
+      "Fármaco e intervalo de dosificación",
+      "Días sin medicación previos a la cirugía"
+    ],
+    "filas": [
+      [
+        "Adalimumab cada 7 días",
+        "14"
+      ],
+      [
+        "Adalimumab cada 14 días",
+        "21"
+      ],
+      [
+        "Etanercept cada 7 o 14 días",
+        "14"
+      ],
+      [
+        "Golimumab cada 28 días",
+        "35"
+      ],
+      [
+        "Golimumab cada 56 días",
+        "63"
+      ],
+      [
+        "Infliximab cada 28 días",
+        "35"
+      ],
+      [
+        "Infliximab cada 42 días",
+        "49"
+      ],
+      [
+        "Infliximab cada 56 días",
+        "63"
+      ],
+      [
+        "Certolizumab cada 14 días",
+        "21"
+      ],
+      [
+        "Certolizumab cada 28 días",
+        "35"
+      ],
+      [
+        "Secukinumab cada 28 días",
+        "35"
+      ],
+      [
+        "Ixekizumab cada 28 días",
+        "35"
+      ],
+      [
+        "Bimekizumab cada 28 días",
+        "29"
+      ],
+      [
+        "Bimekizumab cada 56 días",
+        "57"
+      ]
+    ],
+    "paginas_fuente": [
+      59,
+      60
+    ]
+  }
+]

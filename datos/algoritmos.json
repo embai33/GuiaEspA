@@ -1,0 +1,63 @@
+{
+  "figura_1": {
+    "titulo": "Algoritmo de uso de los niveles de fármaco ante un fallo de tratamiento",
+    "pagina_fuente": 42,
+    "ramas": [
+      {
+        "condicion": "Fallo con niveles no elevados",
+        "acciones": [
+          "Valorar si la dosis se ajusta al peso",
+          "Evaluar adherencia"
+        ]
+      },
+      {
+        "condicion": "La dosis no se ajusta al peso",
+        "accion": "Ajustar"
+      },
+      {
+        "condicion": "La dosis sí se ajusta al peso",
+        "accion": "Determinar ADA"
+      },
+      {
+        "condicion": "ADA positivos",
+        "accion": "Cambiar a biológico menos inmunogénico"
+      },
+      {
+        "condicion": "ADA negativos",
+        "accion": "Evaluar adherencia"
+      },
+      {
+        "condicion": "Fallo con niveles elevados",
+        "accion": "Valorar si otra causa explica la clínica"
+      },
+      {
+        "condicion": "No hay otra causa",
+        "accion": "Cambiar diana"
+      },
+      {
+        "condicion": "Sí hay otra causa",
+        "accion": "Tratar causa"
+      }
+    ],
+    "fuente": "Adaptado de Rosas, J. et al. 2020"
+  },
+  "figura_2": {
+    "titulo": "Algoritmo de uso de los niveles de fármaco en pacientes con remisión mantenida (superior a 6 meses)",
+    "pagina_fuente": 42,
+    "ramas": [
+      {
+        "condicion": "Niveles indetectables",
+        "accion": "Valorar retirar biológico"
+      },
+      {
+        "condicion": "Niveles intermedios (rango normal)",
+        "accion": "Mantener biológico"
+      },
+      {
+        "condicion": "Niveles elevados",
+        "accion": "Considerar optimización"
+      }
+    ],
+    "fuente": "Adaptado de Rosas, J. et al. 2020"
+  }
+}

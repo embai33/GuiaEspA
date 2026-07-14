@@ -1,0 +1,5 @@
+﻿Población/nivel,Periodicidad
+Todos los pacientes,Al inicio del tratamiento.
+Pacientes prioridad 1,Periodicidad semestral.
+Pacientes prioridad 2,Periodicidad anual salvo que se cumpla alguna de las siguientes situaciones: a) decisión del profesional; b) cuando exista algún cambio en el tratamiento dela EI.
+Pacientes prioridad 3,En el caso que se detecte la necesidad debido a: a) decisión del profesional; b) cuando exista algún cambio en el tratamiento dela EI.
